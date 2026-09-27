@@ -191,12 +191,12 @@ fastify.get(sjPrefix + "/dark-inject.js", (req, reply) =>
 
 fastify.register(fastifyStatic, {
     root: libcurlPath,
-    prefix: sjPrefix + "/libcurl/",
+    prefix: sjPrefix + "/lcurl/",
     decorateReply: false,
 });
 fastify.register(fastifyStatic, {
     root: libcurlPath,
-    prefix: "/libcurl/",
+    prefix: "/lcurl/",
     decorateReply: false,
 });
 
