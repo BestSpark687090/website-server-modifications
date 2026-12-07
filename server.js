@@ -501,12 +501,13 @@ fastify.get("/games/brg/*", async (req, res) => { // */
     return res.send(body);
 });
 
-// expects {"username": "[username]","url": "[url]" } // It can get IP by itself I think
+// expects {"username": "[username]","url": "[url]", "source"?: "submit"|"frame"|"goto" } // It can get IP by itself I think
 fastify.post("/reportURL", (req, res) => {
     let body = {};
     try { body = JSON.parse(req.body.toString()); } catch {}
+    const via = body.source ? ` (via ${body.source})` : "";
     console.log(
-        `[${new Date().toLocaleString()}]: ${body.username} visited ${body.url}, IP is ${req.ip}`,
+        `[${new Date().toLocaleString()}]: ${body.username} visited ${body.url}${via}, IP is ${req.ip}`,
     );
     return res.code(204).send({ message: "Done." });
 });
